@@ -106,6 +106,104 @@
     margin-bottom:34px;
   }
 
+  /* ---------- Botón Te Amo ---------- */
+  .contenedor-boton-amor {
+    text-align: center;
+    margin: 20px 0 40px;
+  }
+  .btn-te-amo {
+    background: linear-gradient(140deg, #9d4edd, #7b2cbf);
+    color: #fff;
+    border: none;
+    padding: 18px 45px;
+    font-size: 1.3rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(123, 44, 191, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-te-amo:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(123, 44, 191, 0.6);
+  }
+
+  /* ---------- Modal Razones ---------- */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(74, 44, 58, 0.7);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .modal.mostrar {
+    display: flex;
+    opacity: 1;
+  }
+  .modal-contenido {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 22px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    position: relative;
+    border: 3px solid #e0aaff;
+  }
+  /* Personalizar la barra de scroll del modal */
+  .modal-contenido::-webkit-scrollbar { width: 8px; }
+  .modal-contenido::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+  .modal-contenido::-webkit-scrollbar-thumb { background: #9d4edd; border-radius: 10px; }
+
+  .cerrar-modal {
+    color: #9d4edd;
+    position: sticky;
+    top: 0;
+    float: right;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #fff;
+    padding: 0 10px;
+    border-radius: 50%;
+    line-height: 1;
+    z-index: 10;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  .titulo-modal {
+    font-family: 'Dancing Script', cursive;
+    color: #7b2cbf;
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 25px;
+    line-height: 1.2;
+  }
+  .lista-razones p {
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+    color: #4a2c3a;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #f3d9fa;
+    line-height: 1.5;
+  }
+  .lista-razones p::before {
+    content: '💜';
+    margin-right: 8px;
+    font-size: 0.9rem;
+  }
+
   /* ---------- Contador ---------- */
   .stats{
     display:grid;
@@ -364,7 +462,6 @@
     margin-bottom:10px;
   }
 
-  /* --- NUEVOS ESTILOS PARA LOS MENSAJES GUARDADOS --- */
   .lista-mensajes {
     display: flex;
     flex-direction: column;
@@ -418,6 +515,8 @@
   @media (max-width:520px){
     .hero{padding:52px 18px 36px}
     .seccion{padding:34px 18px}
+    .modal-contenido { padding: 20px; width: 95%; }
+    .titulo-modal { font-size: 1.8rem; }
   }
 </style>
 </head>
@@ -455,6 +554,200 @@
     </div>
   </section>
 
+  <!-- ============ BOTÓN TE AMO ============ -->
+  <div class="contenedor-boton-amor">
+    <button id="btnTeAmo" class="btn-te-amo">
+      Te Amo 💜
+    </button>
+  </div>
+
+  <!-- ============ MODAL DE RAZONES ============ -->
+  <div id="modalRazones" class="modal">
+    <div class="modal-contenido">
+      <span class="cerrar-modal" id="cerrarModal">&times;</span>
+      <h2 class="titulo-modal">Estas son las 176 razones por las que te amo</h2>
+      <div class="lista-razones">
+        <p>Amo tu pelo</p>
+        <p>Amo tus ojos</p>
+        <p>Amo tu sonrisa</p>
+        <p>Amo tu forma de pensar</p>
+        <p>Amo tu cariño por los animales</p>
+        <p>Amo tu forma de sentir</p>
+        <p>Amo tu forma de actuar</p>
+        <p>Amo tu mirada cuando estás frente a mí</p>
+        <p>Amo tus colmillos cuando sonríes</p>
+        <p>Amo tu energía y el ambiente que creas en las reuniones</p>
+        <p>Amo tu forma de caminar</p>
+        <p>Amo tus labios</p>
+        <p>Amo tus cejas</p>
+        <p>Amo tu mirada cuando estás celosa</p>
+        <p>Amo tu incapacidad para mentir</p>
+        <p>Amo tu pelo cuando está mojado</p>
+        <p>Amo tu cuerpo entero</p>
+        <p>Amo tus gestos de siempre</p>
+        <p>Amo tu forma de abrazarme</p>
+        <p>Amo tu forma de quererme</p>
+        <p>Amo tu memoria para saberte todos los diálogos de Coraline</p>
+        <p>Amo tu forma de comer</p>
+        <p>Amo tu carita cuando estás feliz</p>
+        <p>Amo tu brillo en los ojos cuando me ves</p>
+        <p>Amo tu amor por Billie Eilish</p>
+        <p>Amo tus rizos definidos y llenos de vida</p>
+        <p>Amo tu flequillo rizado cayendo sobre tu frente</p>
+        <p>Amo tu delineado que resalta tu mirada</p>
+        <p>Amo tu corte en la ceja que te da tanta actitud</p>
+        <p>Amo tu estilo único al vestir</p>
+        <p>Amo tu forma de sacar la lengua en las fotos</p>
+        <p>Amo tus collares y cómo te quedan</p>
+        <p>Amo tu seguridad frente a la cámara</p>
+        <p>Amo tu cabello oscuro que parece una cascada</p>
+        <p>Amo tu perfume cuando te acercas a mí</p>
+        <p>Amo tu voz cuando cantas canciones de Billie Eilish</p>
+        <p>Amo tu emoción cada vez que Billie aparece</p>
+        <p>Amo tu vibra</p>
+        <p>Amo tu fascinación por las galaxias y el universo</p>
+        <p>Amo tu curiosidad por las estrellas y los planetas</p>
+        <p>Amo tu manera de hablar del espacio como si fueras parte de él</p>
+        <p>Amo tu lado misterioso, como una noche estrellada</p>
+        <p>Amo tu alma de Otra Madre</p>
+        <p>Amo tu gusto por lo oscuro y lo tierno al mismo tiempo, igual que Coraline</p>
+        <p>Amo tu forma de analizar cada detalle de tus películas favoritas</p>
+        <p>Amo tu risa contagiosa</p>
+        <p>Amo tu forma de arrugar la nariz</p>
+        <p>Amo tu piel suave</p>
+        <p>Amo tu manera de tomar mi mano</p>
+        <p>Amo tu paciencia conmigo</p>
+        <p>Amo tu sentido del humor</p>
+        <p>Amo tu inteligencia</p>
+        <p>Amo tu creatividad</p>
+        <p>Amo tu honestidad brutal</p>
+        <p>Amo tu lealtad</p>
+        <p>Amo tu valentía para ser tú misma</p>
+        <p>Amo tu ternura cuando nadie más la ve</p>
+        <p>Amo tu carácter fuerte</p>
+        <p>Amo tu lado sensible</p>
+        <p>Amo tu capacidad de escucharme</p>
+        <p>Amo tu apoyo en mis días difíciles</p>
+        <p>Amo tu manera de celebrar mis logros</p>
+        <p>Amo tu entusiasmo por las cosas pequeñas</p>
+        <p>Amo tu forma de bailar cuando estás contenta</p>
+        <p>Amo tu voz recién despierta</p>
+        <p>Amo tu cara de sueño</p>
+        <p>Amo tu manera de acomodarte el cabello</p>
+        <p>Amo tu expresión cuando algo te sorprende</p>
+        <p>Amo tu cara de concentración</p>
+        <p>Amo tu carita cuando quieres algo</p>
+        <p>Amo tu forma de mirarme de reojo</p>
+        <p>Amo tu calor cuando nos abrazamos</p>
+        <p>Amo tu manera de encajar conmigo</p>
+        <p>Amo tu forma de besarme</p>
+        <p>Amo tu cuello</p>
+        <p>Amo tus manos</p>
+        <p>Amo tus pestañas</p>
+        <p>Amo tu perfil</p>
+        <p>Amo tu manera de expresarte con las manos</p>
+        <p>Amo tu intuición</p>
+        <p>Amo tu empatía</p>
+        <p>Amo tu corazón</p>
+        <p>Amo tu esencia</p>
+        <p>Amo tu compañía en silencio</p>
+        <p>Amo tu conversación infinita</p>
+        <p>Amo tu gusto musical</p>
+        <p>Amo tu sensibilidad artística</p>
+        <p>Amo tu forma de ver el mundo</p>
+        <p>Amo tu brillo propio, como una supernova</p>
+        <p>Amo tu manera de iluminar mis días grises</p>
+        <p>Amo tu paz cuando estamos juntos</p>
+        <p>Amo tu locura linda</p>
+        <p>Amo tu espontaneidad</p>
+        <p>Amo tu manera de hacerme reír sin intentarlo</p>
+        <p>Amo tu confianza en mí</p>
+        <p>Amo tu forma de cuidarme</p>
+        <p>Amo tu preocupación por los demás</p>
+        <p>Amo tu dulzura</p>
+        <p>Amo tu intensidad</p>
+        <p>Amo tu autenticidad sin filtros</p>
+        <p>Amo tu rebeldía</p>
+        <p>Amo tu elegancia natural</p>
+        <p>Amo tu picardía</p>
+        <p>Amo tu inocencia en ciertos momentos</p>
+        <p>Amo tu madurez</p>
+        <p>Amo tu niña interior</p>
+        <p>Amo tu pasión por lo que te gusta</p>
+        <p>Amo tu dedicación</p>
+        <p>Amo tu esfuerzo diario</p>
+        <p>Amo tu fortaleza</p>
+        <p>Amo tu capacidad de salir adelante</p>
+        <p>Amo tu forma de inspirarme</p>
+        <p>Amo tu manera de hacerme sentir especial</p>
+        <p>Amo tu presencia en mi vida</p>
+        <p>Amo tu tiempo conmigo</p>
+        <p>Amo tu atención a los detalles</p>
+        <p>Amo tu memoria para recordar cosas nuestras</p>
+        <p>Amo tu forma de contar historias</p>
+        <p>Amo tu tono de voz cuando te emocionas</p>
+        <p>Amo tu suspiro cuando te relajas</p>
+        <p>Amo tu manera de recostarte en mi hombro</p>
+        <p>Amo tu forma de buscar mi mano</p>
+        <p>Amo tu cercanía</p>
+        <p>Amo tu complicidad conmigo</p>
+        <p>Amo tu mirada pícara</p>
+        <p>Amo tu belleza natural, con o sin maquillaje</p>
+        <p>Amo tu maquillaje</p>
+        <p>Amo tu estilo</p>
+        <p>Amo tu amor por la noche y la luna</p>
+        <p>Amo tu conexión con el cosmos</p>
+        <p>Amo tu imaginación sin límites</p>
+        <p>Amo tu mundo interior</p>
+        <p>Amo tu forma de defender lo que crees</p>
+        <p>Amo tu nobleza con los animales</p>
+        <p>Amo tu respeto por la vida</p>
+        <p>Amo tu sensibilidad ante las canciones tristes</p>
+        <p>Amo cuando suena tu canción favorita</p>
+        <p>Amo tu manera de vivir el momento</p>
+        <p>Amo tu naturalidad</p>
+        <p>Amo tu transparencia</p>
+        <p>Amo tu forma de pedirme perdón</p>
+        <p>Amo tu forma de perdonar</p>
+        <p>Amo tu generosidad</p>
+        <p>Amo tu hospitalidad</p>
+        <p>Amo tu carisma</p>
+        <p>Amo tu magnetismo</p>
+        <p>Amo tu aura</p>
+        <p>Amo tu vibra única</p>
+        <p>Amo tu manera de hacer que todo sea mejor</p>
+        <p>Amo tu forma de sorprenderme</p>
+        <p>Amo tu curiosidad</p>
+        <p>Amo tu mente brillante</p>
+        <p>Amo tu sarcasmo</p>
+        <p>Amo tu ironía divertida</p>
+        <p>Amo tu manera de responderme</p>
+        <p>Amo tu voz en los audios</p>
+        <p>Amo tu forma de escribirme</p>
+        <p>Amo tu interés por mis cosas</p>
+        <p>Amo tu apoyo incondicional</p>
+        <p>Amo tu compromiso con nosotros</p>
+        <p>Amo tu forma de amar sin miedo</p>
+        <p>Amo tu entrega</p>
+        <p>Amo tu calidez</p>
+        <p>Amo tu cercanía emocional</p>
+        <p>Amo tu confianza al contarme tus cosas</p>
+        <p>Amo tu vulnerabilidad conmigo</p>
+        <p>Amo tu fuerza cuando todo se complica</p>
+        <p>Amo tu capacidad de hacerme sentir en casa</p>
+        <p>Amo tu lugar en mi corazón</p>
+        <p>Amo tu historia y todo lo que eres</p>
+        <p>Amo tu presente a mi lado</p>
+        <p>Amo tu futuro junto a mí</p>
+        <p>Amo tu existencia</p>
+        <p>Amo tu ser entero</p>
+        <p>Amo tu alma</p>
+        <p>Amo tu vida cruzándose con la mía</p>
+        <p style="font-weight: 600; color: #7b2cbf; text-align: center; border: none; margin-top: 20px; font-size: 1.2rem;">Pero sobre todo te amo a ti</p>
+      </div>
+    </div>
+  </div>
+
   <!-- ============ GALERÍA ============ -->
   <section class="seccion">
     <h2>Nuestros recuerdos</h2>
@@ -484,29 +777,23 @@
     <p class="bajada">Un espacio para escribirnos cada día</p>
     
     <div class="calendario-card">
-      <!-- Controles del mes -->
       <div class="cal-header">
         <button id="btnMesAnt" class="btn-flecha">◀</button>
         <h3 id="mesActual">Noviembre 2026</h3>
         <button id="btnMesSig" class="btn-flecha">▶</button>
       </div>
       
-      <!-- Días de la semana -->
       <div class="cal-semana">
         <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
       </div>
       
-      <!-- Cuadrícula de días -->
       <div class="cal-dias" id="calDias"></div>
       
-      <!-- Zona de escritura -->
       <div class="cal-editor" id="calEditor">
         <h4 id="fechaSeleccionada">Selecciona un día</h4>
         
-        <!-- AQUÍ SE MOSTRARÁN LOS MENSAJES GUARDADOS -->
         <div id="listaMensajes" class="lista-mensajes"></div>
         
-        <!-- Cuadro para escribir uno NUEVO (siempre vacío) -->
         <textarea id="textoNota" rows="2" placeholder="Escribe un mensaje nuevo para este día..."></textarea>
         <button class="btn-primario" id="btnGuardarNota">Agregar mensaje</button>
         <span id="msjEstado" class="msj-estado"></span>
@@ -574,6 +861,25 @@ hoy.setHours(0, 0, 0, 0);
 
 $('#tituloPareja').innerHTML = `${CONFIG.yo} <span class="corazon">♥</span> ${CONFIG.ella}`;
 document.title = `${CONFIG.yo} ♥ ${CONFIG.ella}`;
+
+/* ---------- Lógica del Modal de Razones ---------- */
+const modal = document.getElementById("modalRazones");
+const btnTeAmo = document.getElementById("btnTeAmo");
+const cerrarModal = document.getElementById("cerrarModal");
+
+btnTeAmo.addEventListener("click", () => {
+  modal.classList.add("mostrar");
+});
+
+cerrarModal.addEventListener("click", () => {
+  modal.classList.remove("mostrar");
+});
+
+window.addEventListener("click", (e) => {
+  if (e.target === modal) {
+    modal.classList.remove("mostrar");
+  }
+});
 
 /* ---------- Contador ---------- */
 (function contador(){
@@ -691,7 +997,7 @@ $('#galeria').innerHTML = RECUERDOS.map(r => `
 })();
 
 /* =========================================================
-   CALENDARIO COMPARTIDO (SISTEMA DE COMENTARIOS)
+   CALENDARIO COMPARTIDO
    ========================================================= */
 let fechaActual = new Date();
 let diaSeleccionado = null;
@@ -737,7 +1043,6 @@ async function marcarDiasConNotas() {
 
     document.querySelectorAll('.dia-btn:not(.vacio)').forEach(btn => {
       const f = btn.dataset.fecha;
-      // Verificamos si el día tiene algún tipo de mensaje (viejo o nuevo formato)
       if (data[f] && Object.keys(data[f]).length > 0) {
         btn.classList.add('tiene-nota');
       } else {
@@ -759,7 +1064,6 @@ async function seleccionarDia(btn, fechaStr) {
   const lista = document.getElementById('listaMensajes');
   const msj = document.getElementById('msjEstado');
   
-  // Limpiamos el editor para escribir uno nuevo
   textarea.value = '';
   lista.innerHTML = '<span style="font-size:0.85rem; color:#b193a1;">Cargando mensajes...</span>';
   msj.textContent = '';
@@ -768,28 +1072,23 @@ async function seleccionarDia(btn, fechaStr) {
     const res = await fetch(`${DB_URL}notas/${fechaStr}.json`);
     const data = await res.json();
     
-    lista.innerHTML = ''; // Limpiar de nuevo
+    lista.innerHTML = '';
     
     if (data) {
       let mensajes = [];
       
-      // Manejo de formato viejo (1 solo mensaje) y nuevo (varios mensajes con ID)
-      if (data.texto) {
-        mensajes.push(data);
-      }
+      if (data.texto) mensajes.push(data);
       Object.keys(data).forEach(key => {
         if (typeof data[key] === 'object' && data[key] !== null && data[key].texto) {
           mensajes.push(data[key]);
         }
       });
 
-      // Eliminar duplicados por si acaso
       mensajes = mensajes.filter((v,i,a)=>a.findIndex(t=>(t.texto === v.texto && t.fechaEscritura === v.fechaEscritura))===i);
 
       if (mensajes.length === 0) {
         lista.innerHTML = '<span style="font-size:0.85rem; color:#b193a1;">Aún no hay mensajes este día. ¡Sé el primero!</span>';
       } else {
-        // Mostrar mensajes ordenados
         mensajes.forEach(msg => {
           const fechaBonita = msg.fechaEscritura ? new Date(msg.fechaEscritura).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute:'2-digit' }) : '';
           lista.innerHTML += `
@@ -808,7 +1107,6 @@ async function seleccionarDia(btn, fechaStr) {
   }
 }
 
-// Guardar un NUEVO mensaje usando POST para no borrar los anteriores
 document.getElementById('btnGuardarNota').addEventListener('click', async () => {
   if (!diaSeleccionado) return alert('Selecciona un día primero');
   
@@ -819,7 +1117,6 @@ document.getElementById('btnGuardarNota').addEventListener('click', async () => 
   msj.textContent = 'Guardando...';
   
   try {
-    // Usamos POST en lugar de PUT. POST crea una lista nueva sin sobrescribir.
     await fetch(`${DB_URL}notas/${diaSeleccionado}.json`, {
       method: 'POST',
       body: JSON.stringify({ 
@@ -829,9 +1126,8 @@ document.getElementById('btnGuardarNota').addEventListener('click', async () => 
     });
     
     msj.textContent = '¡Agregado! ☁️';
-    document.getElementById('textoNota').value = ''; // Limpiar el input
+    document.getElementById('textoNota').value = '';
     
-    // Recargar los mensajes de ese día
     const btnSel = document.querySelector(`.dia-btn[data-fecha="${diaSeleccionado}"]`);
     seleccionarDia(btnSel, diaSeleccionado);
     
@@ -841,11 +1137,9 @@ document.getElementById('btnGuardarNota').addEventListener('click', async () => 
   }
 });
 
-// Botones de cambiar mes
 document.getElementById('btnMesAnt').addEventListener('click', () => { fechaActual.setMonth(fechaActual.getMonth() - 1); dibujarCalendario(); });
 document.getElementById('btnMesSig').addEventListener('click', () => { fechaActual.setMonth(fechaActual.getMonth() + 1); dibujarCalendario(); });
 
-// Iniciar el calendario
 dibujarCalendario();
 
 /* ---------- Corazones flotando ---------- */
