@@ -27,7 +27,7 @@
     line-height:1.6;
   }
 
-  /* ---------- Corazones flotando ---------- */
+  /* ---------- Destellos flotando (menos corazones) ---------- */
   .hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
   .hearts span{
     position:absolute;top:0;opacity:.35;
@@ -106,17 +106,21 @@
     margin-bottom:34px;
   }
 
-  /* ---------- Botón Te Amo ---------- */
+  /* ---------- Botones de Amor y Carta ---------- */
   .contenedor-boton-amor {
     text-align: center;
     margin: 20px 0 40px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
   }
   .btn-te-amo {
     background: linear-gradient(140deg, #9d4edd, #7b2cbf);
     color: #fff;
     border: none;
-    padding: 18px 45px;
-    font-size: 1.3rem;
+    padding: 18px 35px;
+    font-size: 1.2rem;
     font-family: 'Poppins', sans-serif;
     font-weight: 600;
     border-radius: 50px;
@@ -127,12 +131,27 @@
     align-items: center;
     gap: 10px;
   }
-  .btn-te-amo:hover {
-    transform: translateY(-5px) scale(1.05);
-    box-shadow: 0 15px 35px rgba(123, 44, 191, 0.6);
+  .btn-te-amo:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 35px rgba(123, 44, 191, 0.6); }
+  
+  .btn-carta {
+    background: linear-gradient(140deg, #ff8ab8, #ff5f96);
+    color: #fff;
+    border: none;
+    padding: 18px 35px;
+    font-size: 1.2rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(255, 95, 150, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
   }
+  .btn-carta:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 35px rgba(255, 95, 150, 0.6); }
 
-  /* ---------- Modal Razones ---------- */
+  /* ---------- Modales Generales ---------- */
   .modal {
     display: none;
     position: fixed;
@@ -145,10 +164,7 @@
     opacity: 0;
     transition: opacity 0.3s ease;
   }
-  .modal.mostrar {
-    display: flex;
-    opacity: 1;
-  }
+  .modal.mostrar { display: flex; opacity: 1; }
   .modal-contenido {
     background-color: #fff;
     margin: 5% auto;
@@ -162,7 +178,6 @@
     position: relative;
     border: 3px solid #e0aaff;
   }
-  /* Personalizar la barra de scroll del modal */
   .modal-contenido::-webkit-scrollbar { width: 8px; }
   .modal-contenido::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
   .modal-contenido::-webkit-scrollbar-thumb { background: #9d4edd; border-radius: 10px; }
@@ -198,318 +213,127 @@
     border-bottom: 1px dashed #f3d9fa;
     line-height: 1.5;
   }
-  .lista-razones p::before {
-    content: '💜';
-    margin-right: 8px;
-    font-size: 0.9rem;
+  .lista-razones p::before { content: '💜'; margin-right: 8px; font-size: 0.9rem; }
+
+  /* ---------- Modal Contraseña ---------- */
+  .modal-password { border-color: #ffb3d1; }
+  .input-password {
+    width: 100%;
+    padding: 15px;
+    border-radius: 15px;
+    border: 2px solid #ffb3d1;
+    font-size: 1.2rem;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    text-align: center;
+    letter-spacing: 5px;
+    margin: 15px 0;
+    transition: border-color 0.3s;
+  }
+  .input-password:focus { border-color: #ff5f96; }
+
+  /* ---------- Modal Carta ---------- */
+  .carta-contenido { background: #fffafc; border-color: #ffb3d1; }
+  .texto-carta p {
+    margin-bottom: 18px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    text-align: justify;
+    color: #4a2c3a;
+  }
+  .btn-te-amo-carta {
+    background: linear-gradient(140deg, #4dabf7, #1971c2);
+    box-shadow: 0 10px 25px rgba(25, 113, 194, 0.4);
+    margin: 20px auto 0;
+    display: block;
+    width: fit-content;
+  }
+  .btn-te-amo-carta:hover { box-shadow: 0 15px 35px rgba(25, 113, 194, 0.6); }
+
+  /* ---------- Animación de Flores Azules ---------- */
+  .flower-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 2000; overflow: hidden;
+  }
+  .blue-flower {
+    position: absolute;
+    font-size: 2.5rem;
+    animation: bloom 5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    opacity: 0;
+    filter: drop-shadow(0 0 10px rgba(77, 171, 247, 0.8));
+  }
+  @keyframes bloom {
+    0% { transform: scale(0) translateY(50px) rotate(-20deg); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: scale(1.5) translateY(-150px) rotate(20deg); opacity: 0; }
   }
 
   /* ---------- Contador ---------- */
-  .stats{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-    gap:16px;
-  }
-  .stat{
-    background:#fff;
-    border-radius:22px;
-    padding:26px 14px;
-    text-align:center;
-    box-shadow:var(--sombra);
-    border:1px solid rgba(255,182,213,.45);
-    transition:transform .3s ease;
-  }
+  .stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:16px; }
+  .stat{ background:#fff; border-radius:22px; padding:26px 14px; text-align:center; box-shadow:var(--sombra); border:1px solid rgba(255,182,213,.45); transition:transform .3s ease; }
   .stat:hover{transform:translateY(-5px)}
-  .stat .num{
-    font-family:'Dancing Script',cursive;
-    font-size:2.6rem;
-    font-weight:700;
-    color:var(--rosa);
-    line-height:1;
-  }
-  .stat .lbl{
-    margin-top:8px;
-    font-size:.78rem;
-    letter-spacing:.08em;
-    text-transform:uppercase;
-    color:#a07e8c;
-    font-weight:600;
-  }
-  .stat.destacado{
-    background:linear-gradient(140deg,#ff8ab8,#ff6b9d);
-    border-color:transparent;
-  }
+  .stat .num{ font-family:'Dancing Script',cursive; font-size:2.6rem; font-weight:700; color:var(--rosa); line-height:1; }
+  .stat .lbl{ margin-top:8px; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:#a07e8c; font-weight:600; }
+  .stat.destacado{ background:linear-gradient(140deg,#ff8ab8,#ff6b9d); border-color:transparent; }
   .stat.destacado .num,.stat.destacado .lbl{color:#fff}
 
   /* ---------- Galería ---------- */
-  .galeria{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
-    gap:24px;
-  }
-  .recuerdo{
-    background:#fff;
-    border-radius:22px;
-    overflow:hidden;
-    box-shadow:var(--sombra);
-    border:1px solid rgba(255,182,213,.45);
-    transition:transform .35s ease,box-shadow .35s ease;
-    display:flex;flex-direction:column;
-  }
-  .recuerdo:hover{
-    transform:translateY(-8px) rotate(-.6deg);
-    box-shadow:0 18px 40px rgba(180,80,120,.22);
-  }
-  .foto-marco{
-    position:relative;
-    aspect-ratio:4/3;
-    background:linear-gradient(135deg,#ffd9e8,#ffeef5);
-    display:flex;align-items:center;justify-content:center;
-    overflow:hidden;
-  }
-  .foto-marco::before{
-    content:'📷';
-    font-size:2.6rem;
-    opacity:.45;
-  }
-  .foto-marco img{
-    position:absolute;inset:0;
-    width:100%;height:100%;
-    object-fit:cover;
-    transition:transform .6s ease;
-  }
+  .galeria{ display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:24px; }
+  .recuerdo{ background:#fff; border-radius:22px; overflow:hidden; box-shadow:var(--sombra); border:1px solid rgba(255,182,213,.45); transition:transform .35s ease,box-shadow .35s ease; display:flex; flex-direction:column; }
+  .recuerdo:hover{ transform:translateY(-8px) rotate(-.6deg); box-shadow:0 18px 40px rgba(180,80,120,.22); }
+  .foto-marco{ position:relative; aspect-ratio:4/3; background:linear-gradient(135deg,#ffd9e8,#ffeef5); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .foto-marco::before{ content:'📷'; font-size:2.6rem; opacity:.45; }
+  .foto-marco img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
   .recuerdo:hover .foto-marco img{transform:scale(1.07)}
   .recuerdo figcaption{padding:18px 20px 22px}
-  .recuerdo .fecha{
-    font-size:.72rem;
-    letter-spacing:.1em;
-    text-transform:uppercase;
-    color:var(--rosa);
-    font-weight:600;
-  }
-  .recuerdo h3{
-    font-family:'Dancing Script',cursive;
-    font-size:1.5rem;
-    color:var(--vino);
-    margin:4px 0 8px;
-    font-weight:700;
-  }
-  .recuerdo p{font-size:.88rem;font-weight:300;color:#7c5c69}
+  .recuerdo .fecha{ font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--rosa); font-weight:600; }
+  .recuerdo h3{ font-family:'Dancing Script',cursive; font-size:1.5rem; color:var(--vino); margin:4px 0 8px; font-weight:700; }
+  .recuerdo p{font-size:.88rem; font-weight:300; color:#7c5c69}
 
   /* ---------- Ruleta ---------- */
-  .ruleta-zona{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:26px;
-  }
-  .ruleta-wrap{
-    position:relative;
-    width:min(340px,88vw);
-    aspect-ratio:1;
-    filter:drop-shadow(0 16px 34px rgba(180,80,120,.25));
-  }
-  .ruleta-wrap svg{width:100%;height:100%;display:block}
-  #rueda{
-    transform-box:view-box;
-    transform-origin:50% 50%;
-    transition:transform 5s cubic-bezier(.15,.72,.14,1);
-  }
-  .puntero{
-    position:absolute;
-    top:-10px;left:50%;
-    transform:translateX(-50%);
-    width:0;height:0;
-    border-left:15px solid transparent;
-    border-right:15px solid transparent;
-    border-top:28px solid var(--vino);
-    z-index:5;
-    filter:drop-shadow(0 3px 4px rgba(0,0,0,.2));
-  }
-  .centro-btn{
-    position:absolute;
-    top:50%;left:50%;
-    transform:translate(-50%,-50%);
-    width:26%;height:26%;
-    border-radius:50%;
-    border:4px solid #fff;
-    background:linear-gradient(140deg,#ff8ab8,#ff5f96);
-    color:#fff;
-    font-family:'Poppins',sans-serif;
-    font-weight:600;
-    font-size:clamp(.7rem,2.6vw,.9rem);
-    letter-spacing:.06em;
-    cursor:pointer;
-    z-index:4;
-    box-shadow:0 6px 18px rgba(255,90,150,.5);
-    transition:transform .2s ease,box-shadow .2s ease;
-  }
+  .ruleta-zona{ display:flex; flex-direction:column; align-items:center; gap:26px; }
+  .ruleta-wrap{ position:relative; width:min(340px,88vw); aspect-ratio:1; filter:drop-shadow(0 16px 34px rgba(180,80,120,.25)); }
+  .ruleta-wrap svg{width:100%; height:100%; display:block}
+  #rueda{ transform-box:view-box; transform-origin:50% 50%; transition:transform 5s cubic-bezier(.15,.72,.14,1); }
+  .puntero{ position:absolute; top:-10px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:15px solid transparent; border-right:15px solid transparent; border-top:28px solid var(--vino); z-index:5; filter:drop-shadow(0 3px 4px rgba(0,0,0,.2)); }
+  .centro-btn{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:26%; height:26%; border-radius:50%; border:4px solid #fff; background:linear-gradient(140deg,#ff8ab8,#ff5f96); color:#fff; font-family:'Poppins',sans-serif; font-weight:600; font-size:clamp(.7rem,2.6vw,.9rem); letter-spacing:.06em; cursor:pointer; z-index:4; box-shadow:0 6px 18px rgba(255,90,150,.5); transition:transform .2s ease,box-shadow .2s ease; }
   .centro-btn:hover:not(:disabled){transform:translate(-50%,-50%) scale(1.07)}
   .centro-btn:active:not(:disabled){transform:translate(-50%,-50%) scale(.96)}
-  .centro-btn:disabled{opacity:.75;cursor:wait}
-
-  .resultado{
-    min-height:64px;
-    text-align:center;
-    font-size:1.05rem;
-    color:var(--vino);
-    background:#fff;
-    border-radius:18px;
-    padding:16px 26px;
-    box-shadow:var(--sombra);
-    border:1px dashed rgba(255,107,157,.5);
-    max-width:460px;
-    transition:opacity .4s ease;
-  }
-  .resultado .emoji{font-size:1.4rem;margin-right:6px}
-  .resultado strong{color:var(--rosa);font-weight:600}
-  .resultado.vacio{
-    background:transparent;border:none;box-shadow:none;color:#b193a1;
-    font-size:.9rem;font-weight:300;
-  }
+  .centro-btn:disabled{opacity:.75; cursor:wait}
+  .resultado{ min-height:64px; text-align:center; font-size:1.05rem; color:var(--vino); background:#fff; border-radius:18px; padding:16px 26px; box-shadow:var(--sombra); border:1px dashed rgba(255,107,157,.5); max-width:460px; transition:opacity .4s ease; }
+  .resultado .emoji{font-size:1.4rem; margin-right:6px}
+  .resultado strong{color:var(--rosa); font-weight:600}
+  .resultado.vacio{ background:transparent; border:none; box-shadow:none; color:#b193a1; font-size:.9rem; font-weight:300; }
 
   /* ---------- Calendario Compartido ---------- */
-  .calendario-card{
-    background:#fff;
-    border-radius:22px;
-    padding:24px;
-    box-shadow:var(--sombra);
-    border:1px solid rgba(255,182,213,.5);
-    max-width:500px;
-    margin:0 auto;
-  }
-  .cal-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:16px;
-  }
-  .cal-header h3{
-    font-family:'Dancing Script',cursive;
-    font-size:1.8rem;
-    color:var(--vino);
-    text-transform:capitalize;
-  }
-  .btn-flecha{
-    background:var(--rosa-suave);
-    border:none;
-    padding:8px 12px;
-    border-radius:12px;
-    cursor:pointer;
-    color:var(--vino);
-    font-weight:bold;
-    transition:background .2s;
-  }
+  .calendario-card{ background:#fff; border-radius:22px; padding:24px; box-shadow:var(--sombra); border:1px solid rgba(255,182,213,.5); max-width:500px; margin:0 auto; }
+  .cal-header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+  .cal-header h3{ font-family:'Dancing Script',cursive; font-size:1.8rem; color:var(--vino); text-transform:capitalize; }
+  .btn-flecha{ background:var(--rosa-suave); border:none; padding:8px 12px; border-radius:12px; cursor:pointer; color:var(--vino); font-weight:bold; transition:background .2s; }
   .btn-flecha:hover{background:#ffb3d1}
-  .cal-semana{
-    display:grid;
-    grid-template-columns:repeat(7,1fr);
-    text-align:center;
-    font-weight:600;
-    color:#96707f;
-    font-size:.8rem;
-    margin-bottom:8px;
-  }
-  .cal-dias{
-    display:grid;
-    grid-template-columns:repeat(7,1fr);
-    gap:6px;
-    margin-bottom:20px;
-  }
-  .dia-btn{
-    aspect-ratio:1;
-    border-radius:50%;
-    border:none;
-    background:#f9f9f9;
-    color:var(--texto);
-    cursor:pointer;
-    font-family:'Poppins',sans-serif;
-    font-weight:500;
-    transition:all .2s;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    position:relative;
-  }
+  .cal-semana{ display:grid; grid-template-columns:repeat(7,1fr); text-align:center; font-weight:600; color:#96707f; font-size:.8rem; margin-bottom:8px; }
+  .cal-dias{ display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-bottom:20px; }
+  .dia-btn{ aspect-ratio:1; border-radius:50%; border:none; background:#f9f9f9; color:var(--texto); cursor:pointer; font-family:'Poppins',sans-serif; font-weight:500; transition:all .2s; display:flex; align-items:center; justify-content:center; position:relative; }
   .dia-btn:hover{background:var(--rosa-suave)}
   .dia-btn.hoy{border:2px solid var(--rosa)}
-  .dia-btn.seleccionado{
-    background:var(--rosa);
-    color:#fff;
-    transform:scale(1.1);
-    box-shadow:0 4px 10px rgba(255,107,157,.4);
-  }
-  .dia-btn.tiene-nota::after{
-    content:'•';
-    color:var(--vino);
-    position:absolute;
-    bottom:-2px;
-    font-size:1.2rem;
-    font-weight:bold;
-  }
-  .dia-btn.vacio{background:transparent;cursor:default}
-
-  .cal-editor{
-    background:#fff6fa;
-    padding:16px;
-    border-radius:16px;
-    border:1px dashed var(--rosa);
-  }
-  .cal-editor h4{
-    font-family:'Dancing Script',cursive;
-    font-size:1.4rem;
-    color:var(--vino);
-    margin-bottom:10px;
-  }
-
-  .lista-mensajes {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 15px;
-    max-height: 200px;
-    overflow-y: auto;
-    padding-right: 5px;
-  }
-  .mensaje-item {
-    background: #fff;
-    padding: 12px 16px;
-    border-radius: 12px;
-    border-left: 4px solid var(--rosa);
-    box-shadow: 0 2px 8px rgba(180,80,120,.08);
-    font-size: 0.95rem;
-    color: var(--texto);
-    line-height: 1.4;
-  }
-  .mensaje-item .fecha-msj {
-    display: block;
-    font-size: 0.7rem;
-    color: #b193a1;
-    margin-top: 8px;
-    font-style: italic;
-  }
-
-  .cal-editor textarea{
-    width:100%;
-    border-radius:12px;
-    border:1px solid #ddd;
-    padding:10px;
-    font-family:'Poppins',sans-serif;
-    margin-bottom:10px;
-    resize:none;
-    outline:none;
-  }
+  .dia-btn.seleccionado{ background:var(--rosa); color:#fff; transform:scale(1.1); box-shadow:0 4px 10px rgba(255,107,157,.4); }
+  .dia-btn.tiene-nota::after{ content:'•'; color:var(--vino); position:absolute; bottom:-2px; font-size:1.2rem; font-weight:bold; }
+  .dia-btn.vacio{background:transparent; cursor:default}
+  .cal-editor{ background:#fff6fa; padding:16px; border-radius:16px; border:1px dashed var(--rosa); }
+  .cal-editor h4{ font-family:'Dancing Script',cursive; font-size:1.4rem; color:var(--vino); margin-bottom:10px; }
+  .lista-mensajes { display:flex; flex-direction:column; gap:10px; margin-bottom:15px; max-height:200px; overflow-y:auto; padding-right:5px; }
+  .mensaje-item { background:#fff; padding:12px 16px; border-radius:12px; border-left:4px solid var(--rosa); box-shadow:0 2px 8px rgba(180,80,120,.08); font-size:0.95rem; color:var(--texto); line-height:1.4; }
+  .mensaje-item .fecha-msj { display:block; font-size:0.7rem; color:#b193a1; margin-top:8px; font-style:italic; }
+  .cal-editor textarea{ width:100%; border-radius:12px; border:1px solid #ddd; padding:10px; font-family:'Poppins',sans-serif; margin-bottom:10px; resize:none; outline:none; }
   .cal-editor textarea:focus{border-color:var(--rosa)}
-  .msj-estado{font-size:.8rem;color:var(--vino);margin-left:10px}
+  .msj-estado{font-size:.8rem; color:var(--vino); margin-left:10px}
+  
+  .btn-primario{ background:linear-gradient(140deg,#ff8ab8,#ff5f96); border:none; color:#fff; padding:11px 26px; border-radius:50px; font-family:'Poppins',sans-serif; font-size:.82rem; font-weight:600; cursor:pointer; box-shadow:0 6px 16px rgba(255,90,150,.35); transition:.25s; }
+  .btn-primario:hover{transform:translateY(-2px)}
 
   /* ---------- Footer ---------- */
-  footer{
-    text-align:center;
-    padding:50px 20px 60px;
-    color:#b193a1;
-    font-size:.82rem;
-    font-weight:300;
-  }
+  footer{ text-align:center; padding:50px 20px 60px; color:#b193a1; font-size:.82rem; font-weight:300; }
   footer .corazon{color:var(--rosa)}
 
   @media (max-width:520px){
@@ -517,12 +341,16 @@
     .seccion{padding:34px 18px}
     .modal-contenido { padding: 20px; width: 95%; }
     .titulo-modal { font-size: 1.8rem; }
+    .texto-carta p { font-size: 1rem; }
   }
 </style>
 </head>
 <body>
 
 <div class="hearts" aria-hidden="true"></div>
+
+<!-- Capa para las flores azules -->
+<div id="flowerLayer" class="flower-overlay"></div>
 
 <div class="contenido">
 
@@ -554,14 +382,17 @@
     </div>
   </section>
 
-  <!-- ============ BOTÓN TE AMO ============ -->
+  <!-- ============ BOTONES SORPRESA ============ -->
   <div class="contenedor-boton-amor">
     <button id="btnTeAmo" class="btn-te-amo">
       Te Amo 💜
     </button>
+    <button id="btnCarta" class="btn-carta">
+      Carta Secreta ✉️
+    </button>
   </div>
 
-  <!-- ============ MODAL DE RAZONES ============ -->
+  <!-- ============ MODAL 176 RAZONES ============ -->
   <div id="modalRazones" class="modal">
     <div class="modal-contenido">
       <span class="cerrar-modal" id="cerrarModal">&times;</span>
@@ -748,6 +579,36 @@
     </div>
   </div>
 
+  <!-- ============ MODAL CONTRASEÑA ============ -->
+  <div id="modalPassword" class="modal">
+    <div class="modal-contenido modal-password" style="max-width: 400px; text-align: center;">
+      <span class="cerrar-modal" id="cerrarPassword">&times;</span>
+      <h2 class="titulo-modal" style="font-size: 1.8rem; margin-bottom: 10px;">Carta Secreta</h2>
+      <p style="font-size: 0.95rem; color: #96707f;">Introduce la contraseña para abrirla:</p>
+      <input type="password" id="inputPassword" class="input-password" placeholder="••••••" maxlength="6">
+      <button id="btnVerificarPassword" class="btn-primario" style="width: 100%; margin-top: 10px;">Desbloquear</button>
+      <p id="msjErrorPassword" style="color: #ff5f96; font-size: 0.9rem; margin-top: 15px; display: none; font-weight: 600;">Contraseña incorrecta. Inténtalo de nuevo.</p>
+    </div>
+  </div>
+
+  <!-- ============ MODAL CARTA ============ -->
+  <div id="modalCarta" class="modal">
+    <div class="modal-contenido carta-contenido">
+      <span class="cerrar-modal" id="cerrarCarta">&times;</span>
+      <h2 class="titulo-modal">Para ti, mi amor</h2>
+      <div class="texto-carta">
+        <p>A veces la vida te hace dudar de muchas cosas, te hace cometer errores. Durante mucho tiempo no fui sincero con muchas cosas, pero algo que me he dado cuenta con eso es que nunca había sentido algo tan sincero como el amor que tengo por ti.</p>
+        <p>Te veo a los ojos y solo veo a la persona que más amo en este mundo y con la que me encantaría pasar toda mi vida, la única que quiero que me acompañe en todas mis aventuras, la única que pueda mirar a mi pasado y no juzgarme, sino apoyarme y estar a mi lado cada que lo necesite.</p>
+        <p>Nunca he sido muy bueno escribiendo estas cosas, pero quería decirte todo lo que había en mi corazón, y en mi corazón solo puedo decir que te amo, mi amor. Te amo por ser como eres, por tratarme como me tratas, por ser única, por siempre querer que sea mejor. Pero sobre todo te amo por permitirme un poco de tu tiempo y amor.</p>
+        <p>Ese mismo amor que podría impulsar a una persona a alcanzar cualquier estrella que esté a mil años luz del mundo. Tu amor se siente como escuchar mi canción favorita, como jugar Terraria por primera vez, como ver Bleach o como volver a Ben 10. La felicidad que me hace sentir tu amor es como si un montón de estrellas hicieran explosión dentro de mi corazón.</p>
+        <p>Eres la mujer más hermosa ante mis ojos, no habrá ninguna mejor que tú. Y quisiera poder hacer cosas más especiales, pero en serio todo será mejor con el tiempo porque te amo infinitamente.</p>
+        <p>A veces cuesta mucho estar seguro de algo, pero de lo que estoy seguro es que quiero estar contigo todo el tiempo posible y no quiero perderte. Y aunque esté muy nervioso por esto, aunque no sea lo que esperas, para mí cualquier lugar es especial si estás tú.</p>
+        <p style="text-align: center; font-weight: 600; font-size: 1.15rem; color: #1971c2;">Y por eso te quería hacer una pregunta...</p>
+      </div>
+      <button id="btnTeAmoCarta" class="btn-te-amo btn-te-amo-carta">Te Amo 💙</button>
+    </div>
+  </div>
+
   <!-- ============ GALERÍA ============ -->
   <section class="seccion">
     <h2>Nuestros recuerdos</h2>
@@ -862,26 +723,114 @@ hoy.setHours(0, 0, 0, 0);
 $('#tituloPareja').innerHTML = `${CONFIG.yo} <span class="corazon">♥</span> ${CONFIG.ella}`;
 document.title = `${CONFIG.yo} ♥ ${CONFIG.ella}`;
 
-/* ---------- Lógica del Modal de Razones ---------- */
-const modal = document.getElementById("modalRazones");
+/* =========================================================
+   LÓGICA DE MODALES (RAZONES, CONTRASEÑA, CARTA Y FLORES)
+   ========================================================= */
+
+// --- 176 Razones ---
+const modalRazones = document.getElementById("modalRazones");
 const btnTeAmo = document.getElementById("btnTeAmo");
 const cerrarModal = document.getElementById("cerrarModal");
 
-btnTeAmo.addEventListener("click", () => {
-  modal.classList.add("mostrar");
-});
-
-cerrarModal.addEventListener("click", () => {
-  modal.classList.remove("mostrar");
-});
-
+btnTeAmo.addEventListener("click", () => modalRazones.classList.add("mostrar"));
+cerrarModal.addEventListener("click", () => modalRazones.classList.remove("mostrar"));
 window.addEventListener("click", (e) => {
-  if (e.target === modal) {
-    modal.classList.remove("mostrar");
-  }
+  if (e.target === modalRazones) modalRazones.classList.remove("mostrar");
 });
 
-/* ---------- Contador ---------- */
+// --- Carta Secreta (Contraseña) ---
+const modalPassword = document.getElementById("modalPassword");
+const btnCarta = document.getElementById("btnCarta");
+const cerrarPassword = document.getElementById("cerrarPassword");
+const inputPassword = document.getElementById("inputPassword");
+const btnVerificarPassword = document.getElementById("btnVerificarPassword");
+const msjErrorPassword = document.getElementById("msjErrorPassword");
+const modalCarta = document.getElementById("modalCarta");
+const cerrarCarta = document.getElementById("cerrarCarta");
+
+btnCarta.addEventListener("click", () => {
+  modalPassword.classList.add("mostrar");
+  inputPassword.value = "";
+  msjErrorPassword.style.display = "none";
+  setTimeout(() => inputPassword.focus(), 300);
+});
+
+cerrarPassword.addEventListener("click", () => modalPassword.classList.remove("mostrar"));
+window.addEventListener("click", (e) => {
+  if (e.target === modalPassword) modalPassword.classList.remove("mostrar");
+});
+
+// Verificar contraseña
+function verificarPassword() {
+  if (inputPassword.value === "060726") {
+    modalPassword.classList.remove("mostrar");
+    modalCarta.classList.add("mostrar");
+  } else {
+    msjErrorPassword.style.display = "block";
+    inputPassword.value = "";
+    inputPassword.focus();
+  }
+}
+
+btnVerificarPassword.addEventListener("click", verificarPassword);
+inputPassword.addEventListener("keypress", (e) => {
+  if (e.key === "Enter") verificarPassword();
+});
+
+// --- Cerrar Carta ---
+cerrarCarta.addEventListener("click", () => modalCarta.classList.remove("mostrar"));
+window.addEventListener("click", (e) => {
+  if (e.target === modalCarta) modalCarta.classList.remove("mostrar");
+});
+
+// --- Animación de Flores Azules ---
+const btnTeAmoCarta = document.getElementById("btnTeAmoCarta");
+const flowerLayer = document.getElementById("flowerLayer");
+
+btnTeAmoCarta.addEventListener("click", () => {
+  modalCarta.classList.remove("mostrar");
+  crearLluviaDeFlores();
+});
+
+function crearLluviaDeFlores() {
+  // Emojis de flores azules y destellos
+  const emojis = ['🪻', '💙', '🌸', '✨', '🦋']; 
+  // Nota: Usamos 🪻 (jacinto, que es azul/morado) y 💙 para dar el tono azul.
+  
+  let count = 0;
+  const maxFlowers = 60; // Cantidad total de flores
+
+  const interval = setInterval(() => {
+    const flower = document.createElement("div");
+    flower.className = "blue-flower";
+    flower.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    
+    // Posición inicial (mayormente en el centro de la pantalla)
+    const startX = 30 + Math.random() * 40; // Entre 30% y 70% del ancho
+    const startY = 40 + Math.random() * 30; // Entre 40% y 70% del alto
+
+    flower.style.left = `${startX}vw`;
+    flower.style.top = `${startY}vh`;
+    flower.style.fontSize = `${1.5 + Math.random() * 2}rem`; // Tamaños variados
+    flower.style.animationDelay = `${Math.random() * 0.5}s`; // Un pequeño retraso para que no salgan todos al mismo tiempo
+
+    flowerLayer.appendChild(flower);
+
+    // Limpiar el DOM después de la animación
+    setTimeout(() => {
+      flower.remove();
+    }, 5000);
+
+    count++;
+    if (count >= maxFlowers) clearInterval(interval);
+  }, 100); // Sale una flor cada 100ms
+}
+
+
+/* =========================================================
+   CONTADOR, GALERÍA Y RULETA
+   ========================================================= */
+
 (function contador(){
   const inicio = parseFecha(CONFIG.inicio);
   const dias = Math.max(0, Math.round((hoy - inicio) / MS_DIA));
@@ -907,7 +856,6 @@ window.addEventListener("click", (e) => {
   }
 })();
 
-/* ---------- Galería ---------- */
 $('#galeria').innerHTML = RECUERDOS.map(r => `
   <figure class="recuerdo">
     <div class="foto-marco">
@@ -921,7 +869,6 @@ $('#galeria').innerHTML = RECUERDOS.map(r => `
   </figure>
 `).join('');
 
-/* ---------- Ruleta ---------- */
 (function ruleta(){
   const svgRueda = $('#rueda');
   const CX = 150, CY = 150, R = 146;
@@ -1142,11 +1089,11 @@ document.getElementById('btnMesSig').addEventListener('click', () => { fechaActu
 
 dibujarCalendario();
 
-/* ---------- Corazones flotando ---------- */
-(function corazones(){
+/* ---------- Destellos flotando (Menos corazones) ---------- */
+(function destellos(){
   const cont = document.querySelector('.hearts');
-  const emojis = ['💗', '💕', '🌸', '💖', '🤍', '💞'];
-  for (let i = 0; i < 16; i++) {
+  const emojis = ['✨', '🌟', '💙', '🌌', '🪻']; // Cambiado a estrellas, destellos y flores azules
+  for (let i = 0; i < 12; i++) {
     const s = document.createElement('span');
     s.textContent = emojis[i % emojis.length];
     s.style.left = Math.random() * 100 + '%';
